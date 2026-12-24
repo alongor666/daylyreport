@@ -36,8 +36,8 @@ Step 3: Generate Quality Report
 ### 1.1 Identify File Location
 
 ```python
-# Project data files
-data_file = 'data/车险清单_2025年10-11月_合并.csv'
+# Project data files (DataProcessor default resolves both at repo root; use temp synthetic files for tests)
+data_file = '车险清单_2025年10-11月_合并.csv'
 mapping_file = '业务员机构团队归属.json'
 ```
 
@@ -344,11 +344,11 @@ df['投保确认时间'] = pd.to_datetime(
 
 ## Related Files
 
-**Main data processor**: [backend/data_processor.py](../../backend/data_processor.py)
+**Main data processor**: [backend/data_processor.py](../../../backend/data_processor.py)
 - Uses these validation functions
 - See lines 132-156 for cleaning logic
 
-**Field definitions**: [docs/FIELD_MAPPING.md](../../docs/FIELD_MAPPING.md)
+**Field definitions**: [docs/FIELD_MAPPING.md](../../../docs/FIELD_MAPPING.md)
 - Complete field dictionary
 - Data types and business rules
 

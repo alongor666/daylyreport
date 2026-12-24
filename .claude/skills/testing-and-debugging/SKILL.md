@@ -6,7 +6,7 @@ allowed-tools: Read, Bash, Grep, Glob
 
 # Testing and Debugging Guide
 
-You are assisting with debugging the vehicle insurance data analysis platform (Vue 3 frontend + Flask backend + Pandas data processing).
+Practical debugging guide for the vehicle insurance data analysis platform (Vue 3 frontend + Flask backend + Pandas data processing).
 
 ## When to Use This Skill
 
@@ -23,7 +23,7 @@ Activate this skill when the user reports:
 
 ### Step 1: Identify the Problem Layer
 
-Ask the user to describe the symptom, then categorize:
+If symptoms, error logs, or reproduction steps are already provided, inspect the relevant layer directly; only ask follow-up questions when critical diagnostic context is missing. Categorize by layer:
 
 **Frontend Issues** (Vue/UI):
 - UI not updating → Check reactive data and computed properties
@@ -46,8 +46,8 @@ Guide the user through these checks:
 
 #### For Frontend Issues
 ```bash
-# Check if dev server is running
-lsof -i :5173
+# Check if dev server is running (default VITE_PORT=3000)
+lsof -i :3000
 
 # View browser console
 # Open DevTools (F12) → Console tab → Check for errors
@@ -58,14 +58,15 @@ lsof -i :5173
 
 #### For Backend Issues
 ```bash
-# Check if backend is running
-lsof -i :5000
+# Check if backend is running (default API_PORT=5001)
+lsof -i :5001
 
 # View backend logs
 tail -f backend/backend.log
 
 # Test API directly
-curl http://localhost:5000/api/latest-date
+curl http://localhost:5001/api/health
+curl http://localhost:5001/api/latest-date
 ```
 
 ### Step 3: Common Problems & Solutions
@@ -160,7 +161,9 @@ onMounted(() => {
 1. Check `backend/backend.log` for Python exceptions
 2. Test API endpoint with curl:
    ```bash
-   curl -X GET 'http://localhost:5000/api/kpi?period=day'
+   curl -X POST http://localhost:5001/api/kpi-windows \
+     -H 'Content-Type: application/json' \
+     -d '{"filters": {}, "data_scope": "exclude_correction"}'
    ```
 3. Verify Flask is running: `ps aux | grep api_server`
 4. Check if CSV file exists and is readable
@@ -289,14 +292,12 @@ tail -n 50 backend/backend.log
 - [backend-data-processor Skill](../backend-data-processor/SKILL.md) - Pandas debugging tips
 - [api-endpoint-design Skill](../api-endpoint-design/SKILL.md) - API error codes
 
-## Testing Future Plans
+## Testing Setup & Synthetic Verification
 
-**Note**: Project does not currently have automated testing configured.
-
-If user wants to add testing:
-1. **Frontend**: Recommend Vitest + @vue/test-utils
-2. **Backend**: Recommend pytest + pytest-flask
-3. Refer to [TESTING_SETUP.md](./TESTING_SETUP.md) for installation guide
+- Built-in stdlib checks (no extra framework required):
+  - `python3 scripts/audit_agent_instructions.py`
+  - `python3 -m unittest discover -s tests -v`
+- Backend/frontend automated test frameworks (`pytest`, `vitest`) are optional and not yet pre-installed in `requirements.txt` / `frontend/package.json`. Always use synthetic temporary data for automated tests rather than real business CSVs.
 
 ## Emergency Fixes
 

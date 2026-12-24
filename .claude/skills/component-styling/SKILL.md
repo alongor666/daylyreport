@@ -598,8 +598,8 @@ defineEmits(['update:modelValue'])
 ## 🔗 相关资源
 
 ### 关键文档位置
-- [frontend/src/components/dashboard/KpiCard.vue](../../frontend/src/components/dashboard/KpiCard.vue) - KPI卡片组件
-- [frontend/src/components/dashboard/FilterPanel.vue](../../frontend/src/components/dashboard/FilterPanel.vue) - 筛选面板组件
+- [frontend/src/components/dashboard/KpiCard.vue](../../../frontend/src/components/dashboard/KpiCard.vue) - KPI卡片组件
+- [frontend/src/components/dashboard/FilterPanel.vue](../../../frontend/src/components/dashboard/FilterPanel.vue) - 筛选面板组件
 
 ### 相关 Skills
 - [css-design-tokens](../css-design-tokens/SKILL.md) - CSS变量和颜色系统

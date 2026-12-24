@@ -620,7 +620,7 @@ chartInstance.setOption(option, true)
 }
 ```
 **Emits**: `['refresh']`
-**位置**: [frontend/src/components/dashboard/KpiCard.vue](frontend/src/components/dashboard/KpiCard.vue)
+**位置**: [frontend/src/components/dashboard/KpiCard.vue](../../../frontend/src/components/dashboard/KpiCard.vue)
 
 #### ChartView.vue
 **功能**: ECharts 周对比图表容器
@@ -634,7 +634,7 @@ chartInstance.setOption(option, true)
   metric: 'premium' | 'count'
 }
 ```
-**位置**: [frontend/src/components/dashboard/ChartView.vue](frontend/src/components/dashboard/ChartView.vue)
+**位置**: [frontend/src/components/dashboard/ChartView.vue](../../../frontend/src/components/dashboard/ChartView.vue)
 
 #### FilterPanel.vue
 **功能**: 筛选面板 (8 个维度)
@@ -650,17 +650,17 @@ chartInstance.setOption(option, true)
 }
 ```
 **Emits**: `['filter-change', 'clear']`
-**位置**: [frontend/src/components/dashboard/FilterPanel.vue](frontend/src/components/dashboard/FilterPanel.vue)
+**位置**: [frontend/src/components/dashboard/FilterPanel.vue](../../../frontend/src/components/dashboard/FilterPanel.vue)
 
 ### 布局组件
 
 #### Header.vue
 **功能**: 顶部导航栏
-**位置**: [frontend/src/components/Header.vue](frontend/src/components/Header.vue)
+**位置**: [frontend/src/components/Header.vue](../../../frontend/src/components/Header.vue)
 
 #### Dashboard.vue
 **功能**: 主仪表板容器 (协调所有子组件)
-**位置**: [frontend/src/views/Dashboard.vue](frontend/src/views/Dashboard.vue)
+**位置**: [frontend/src/views/Dashboard.vue](../../../frontend/src/views/Dashboard.vue)
 
 ---
 
@@ -787,15 +787,14 @@ async function handleApplyFilters() {
 
 ## 📚 进阶参考
 
-**需要更详细的文档时,参考以下支持文件**:
+**配套参考文件**:
 
-- **[ADVANCED.md](ADVANCED.md)** - 高级模式、实际组件实现参考
-- **[EXAMPLES.md](EXAMPLES.md)** - 完整组件代码示例
+- **[reference.md](reference.md)** - 组件开发补充参考
 
 **相关文档**:
-- [frontend/src/views/Dashboard.vue](../../frontend/src/views/Dashboard.vue) - 主仪表板组件
-- [frontend/src/stores/data.js](../../frontend/src/stores/data.js) - 数据状态管理
-- [docs/THEME_SYSTEM.md](../../docs/THEME_SYSTEM.md) - 主题系统文档
+- [frontend/src/views/Dashboard.vue](../../../frontend/src/views/Dashboard.vue) - 主仪表板组件
+- [frontend/src/stores/data.js](../../../frontend/src/stores/data.js) - 数据状态管理
+- [docs/THEME_SYSTEM.md](../../../docs/THEME_SYSTEM.md) - 主题系统文档
 
 **最后更新**: 2025-11-08
 **维护者**: Claude Code AI Assistant

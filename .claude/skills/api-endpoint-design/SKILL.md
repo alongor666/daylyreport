@@ -9,11 +9,11 @@ allowed-tools: Read, Edit, Grep, Glob
 REST API design specifications for vehicle insurance data analysis platform.
 
 **Key Files**:
-- [backend/api_server.py](../../backend/api_server.py) - Flask API server
-- [frontend/src/services/api.js](../../frontend/src/services/api.js) - Frontend API client
+- [backend/api_server.py](../../../backend/api_server.py) - Flask API server
+- [frontend/src/services/api.js](../../../frontend/src/services/api.js) - Frontend API client
 
 **Related Docs**:
-- See [TESTING_TEMPLATE.md](../testing-and-debugging/TESTING_TEMPLATE.md) for unit test templates
+- See [testing-and-debugging/SKILL.md](../testing-and-debugging/SKILL.md) for diagnostic workflows and synthetic test guidance
 - See [COMMON_ISSUES.md](../testing-and-debugging/COMMON_ISSUES.md) for troubleshooting
 
 ---
@@ -40,7 +40,7 @@ REST API design specifications for vehicle insurance data analysis platform.
 
 ### 1.1 `/api/health` - 健康检查
 
-**位置**: [api_server.py:114-120](../../backend/api_server.py#L114-L120)
+**位置**: [api_server.py:114-120](../../../backend/api_server.py#L114-L120)
 
 **请求**:
 ```http
@@ -64,7 +64,7 @@ curl http://localhost:5001/api/health
 
 ### 1.2 `/api/latest-date` - 获取最新日期
 
-**位置**: [api_server.py:96-111](../../backend/api_server.py#L96-L111)
+**位置**: [api_server.py:96-111](../../../backend/api_server.py#L96-L111)
 
 **响应**:
 ```json
@@ -91,7 +91,7 @@ curl http://localhost:5001/api/latest-date
 
 ### 1.3 `/api/refresh` - 刷新数据
 
-**位置**: [api_server.py:21-37](../../backend/api_server.py#L21-L37)
+**位置**: [api_server.py:21-37](../../../backend/api_server.py#L21-L37)
 
 **请求**: `POST /api/refresh`
 
@@ -118,7 +118,7 @@ curl -X POST http://localhost:5001/api/refresh
 
 ### 1.4 `/api/filter-options` - 获取筛选选项
 
-**位置**: [api_server.py:123-138](../../backend/api_server.py#L123-L138)
+**位置**: [api_server.py:123-138](../../../backend/api_server.py#L123-L138)
 
 **响应**:
 ```json
@@ -151,7 +151,7 @@ curl http://localhost:5001/api/filter-options
 
 ### 1.5 `/api/kpi-windows` - KPI 三口径数据
 
-**位置**: [api_server.py:205-241](../../backend/api_server.py#L205-L241)
+**位置**: [api_server.py:205-241](../../../backend/api_server.py#L205-L241)
 
 **请求**:
 ```http
@@ -213,7 +213,7 @@ curl -X POST http://localhost:5001/api/kpi-windows \
 
 ### 1.6 `/api/week-comparison` - 周对比图表数据
 
-**位置**: [api_server.py:164-202](../../backend/api_server.py#L164-L202)
+**位置**: [api_server.py:164-202](../../../backend/api_server.py#L164-L202)
 
 **请求**:
 ```http
@@ -272,7 +272,7 @@ curl -X POST http://localhost:5001/api/week-comparison \
 
 ### 1.7 `/api/policy-mapping` - 保单映射信息
 
-**位置**: [api_server.py:141-161](../../backend/api_server.py#L141-L161)
+**位置**: [api_server.py:141-161](../../../backend/api_server.py#L141-L161)
 
 **响应**:
 ```json
@@ -303,7 +303,7 @@ curl http://localhost:5001/api/policy-mapping
 
 ### 1.8 `/api/staff-performance-distribution` - 业务员业绩分布
 
-**位置**: [api_server.py:244-314](../../backend/api_server.py#L244-L314)
+**位置**: [api_server.py:244-314](../../../backend/api_server.py#L244-L314)
 
 **请求**:
 ```http
@@ -583,7 +583,7 @@ curl -X POST http://localhost:5001/api/staff-performance-distribution \
 
 **测试工具**: pytest + Flask Test Client
 
-**完整测试模板**: [TESTING_TEMPLATE.md](../testing-and-debugging/TESTING_TEMPLATE.md)
+**测试参考**: [testing-and-debugging/SKILL.md](../testing-and-debugging/SKILL.md)（测试请使用隔离合成数据）
 
 **快速示例**:
 ```python
@@ -652,7 +652,7 @@ POST /api/doRefresh         # 动词命名
 
 ### 实际代码位置
 
-**Axios 配置**: [frontend/src/services/api.js](../../frontend/src/services/api.js)
+**Axios 配置**: [frontend/src/services/api.js](../../../frontend/src/services/api.js)
 
 **关键特性**:
 - 统一的请求/响应拦截器
@@ -728,12 +728,12 @@ const response = await apiClient.post('/api/kpi-windows', {
 
 ### 关键代码位置
 
-- [backend/api_server.py](../../backend/api_server.py) - Flask API 服务器
-  - [L20-40](../../backend/api_server.py#L20-L40): 数据刷新
-  - [L96-111](../../backend/api_server.py#L96-L111): 最新日期
-  - [L205-241](../../backend/api_server.py#L205-L241): KPI 三口径
+- [backend/api_server.py](../../../backend/api_server.py) - Flask API 服务器
+  - [L20-40](../../../backend/api_server.py#L20-L40): 数据刷新
+  - [L96-111](../../../backend/api_server.py#L96-L111): 最新日期
+  - [L205-241](../../../backend/api_server.py#L205-L241): KPI 三口径
 
-- [frontend/src/services/api.js](../../frontend/src/services/api.js) - API 客户端
+- [frontend/src/services/api.js](../../../frontend/src/services/api.js) - API 客户端
 
 ### 相关 Skills
 

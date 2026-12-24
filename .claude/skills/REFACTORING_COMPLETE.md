@@ -336,7 +336,7 @@ Meta Layer (1 skill) 🆕
 
 - [SKILLS_ROADMAP.md](SKILLS_ROADMAP.md) - Skills 路线图
 - [SKILL_REFACTORING_REPORT.md](SKILL_REFACTORING_REPORT.md) - skill-refactor 元技能分析报告
-- [_archive/](\_archive/) - 被替换的旧 Skills 备份
+- [_archive/](_archive/) - 被替换的旧 Skills 备份
 
 ---
 

@@ -6,7 +6,9 @@ allowed-tools: Read, Bash, Grep, Glob
 
 # Deployment and Operations Guide
 
-You are assisting with deploying and operating the vehicle insurance data analysis platform. This project uses a **simple deployment model** suitable for internal teams and small-scale production.
+Operational guide for running and deploying the vehicle insurance data analysis platform. This project uses a **simple deployment model** suitable for internal teams and small-scale production.
+
+> **Authorization boundary**: Local development commands may run within task scope; production deployment, remote `scp`/SSH changes, or modifying service processes outside the current task require explicit user authorization.
 
 ## When to Use This Skill
 
@@ -51,36 +53,30 @@ pwd  # Should show /path/to/签单日报dayreport
 ### Option 1: One-Command Start (Recommended)
 
 ```bash
-# Start backend with the provided script
-./start_server.sh
+# Full-stack local dev (backend on API_PORT=5001 + frontend Vite on VITE_PORT=3000)
+bash scripts/dev_full.sh
 
-# Output:
-# ========================================
-#    每日签单平台趋势分析系统
-# ========================================
-# [1/3] 检查Python环境...
-# [2/3] 检查依赖包...
-# [3/3] 启动API服务器...
-# 服务器地址: http://localhost:5000
+# Or start backend only (default API_PORT=5001, serves static/index.html at /)
+./start_server.sh
 ```
 
-**What this script does**:
+**What `./start_server.sh` does**:
 1. Checks Python environment (python3 or python)
 2. Auto-installs dependencies if missing (Flask, Pandas, etc.)
-3. Starts Flask backend on port 5000
-4. Serves static HTML from `/static/index.html`
+3. Starts Flask backend on port `5001` (configurable via `API_PORT` / `PORT`)
+4. Serves static HTML from `/` (or `/static/index.html`)
 
 ### Option 2: Manual Start (for development)
 
 ```bash
-# Terminal 1: Start backend
+# Terminal 1: Start backend (default http://localhost:5001)
 cd backend
 python3 api_server.py
 
-# Terminal 2: Start frontend dev server (if doing frontend dev)
+# Terminal 2: Start frontend dev server (default http://localhost:3000)
 cd frontend
 npm install  # First time only
-npm run dev  # Starts Vite on http://localhost:5173
+npm run dev  # Starts Vite on http://localhost:3000 (VITE_PORT)
 ```
 
 ## Environment Setup Details
@@ -124,7 +120,7 @@ cd frontend
 npm install
 
 # Available commands
-npm run dev      # Start dev server (http://localhost:5173)
+npm run dev      # Start dev server (http://localhost:3000 via VITE_PORT)
 npm run build    # Build for production (outputs to dist/)
 npm run preview  # Preview production build
 npm run lint     # Run ESLint
@@ -177,11 +173,11 @@ nohup ./start_server.sh > app.log 2>&1 &
 ### Step 3: Access Application
 
 ```
-# If using start_server.sh (default):
-http://server-ip:5000/static/index.html
+# If using start_server.sh (default API_PORT=5001):
+http://server-ip:5001/
 
-# If using frontend dev server:
-http://server-ip:5173
+# If using frontend dev server (default VITE_PORT=3000):
+http://server-ip:3000
 ```
 
 ## Service Management
@@ -189,13 +185,13 @@ http://server-ip:5173
 ### Check if Services Running
 
 ```bash
-# Check backend (port 5000)
-lsof -i :5000
+# Check backend (default port 5001)
+lsof -i :5001
 # Or
 ps aux | grep api_server
 
-# Check frontend dev server (port 5173)
-lsof -i :5173
+# Check frontend dev server (default port 3000)
+lsof -i :3000
 ```
 
 ### Start/Stop Services
@@ -265,12 +261,12 @@ OSError: [Errno 48] Address already in use
 
 **Solution**:
 ```bash
-# Find and kill process using port 5000
-lsof -i :5000
+# Find and kill process using port 5001
+lsof -i :5001
 kill -9 <PID>
 
-# Or change port in api_server.py
-# app.run(host='0.0.0.0', port=5001)  # Use different port
+# Or override port via environment variable
+API_PORT=5002 python3 backend/api_server.py
 ```
 
 ### Issue 2: Dependencies Not Found
@@ -366,12 +362,15 @@ du -sh /path/to/签单日报dayreport/*
 ### API Performance
 
 ```bash
-# Test API response time
-time curl http://localhost:5000/api/latest-date
+# Test API response time (default port 5001)
+time curl http://localhost:5001/api/health
+time curl http://localhost:5001/api/latest-date
 
 # Multiple requests benchmark
 for i in {1..10}; do
-  time curl -s http://localhost:5000/api/kpi?period=day > /dev/null
+  time curl -s -X POST http://localhost:5001/api/kpi-windows \
+    -H 'Content-Type: application/json' \
+    -d '{"filters": {}}' > /dev/null
 done
 ```
 
@@ -412,7 +411,7 @@ server {
     server_name your-domain.com;
 
     location / {
-        proxy_pass http://127.0.0.1:5000;
+        proxy_pass http://127.0.0.1:5001;
         proxy_set_header Host $host;
     }
 }
@@ -442,41 +441,34 @@ sudo systemctl enable dayreport
 sudo systemctl start dayreport
 ```
 
-For detailed advanced deployment, refer to [ADVANCED_DEPLOYMENT.md](./ADVANCED_DEPLOYMENT.md).
+For full Nginx/Docker deployment examples, see [docs/DEVELOPER_GUIDE.md](../../../docs/DEVELOPER_GUIDE.md).
 
 ## Environment Variables (Optional)
 
-**Create `.env` file** (if needed for configuration):
+**Create `.env` file** (never commit `.env` to git):
 
 ```bash
-# .env
-FLASK_ENV=production
-FLASK_DEBUG=False
-DATA_DIR=/opt/dayreport/data
-PORT=5000
+# Backend
+API_PORT=5001
+FRONTEND_URL=http://localhost:3000
+
+# Frontend (frontend/.env.development)
+VITE_PORT=3000
+VITE_API_TARGET=http://localhost:5001
 ```
 
-**Load in Python**:
-```python
-# backend/api_server.py
-import os
-from dotenv import load_dotenv
-
-load_dotenv()
-PORT = int(os.getenv('PORT', 5000))
-```
+`backend/api_server.py` reads `API_PORT` / `PORT` (default `5001`) and `FRONTEND_URL` / `VITE_PORT` directly from `os.environ`.
 
 ## Deployment Checklist
 
-Before deploying to production:
+Before deploying to production (requires explicit authorization):
 
-- [ ] Frontend built (`npm run build`)
+- [ ] Frontend built (`cd frontend && npm run build`, sync `static/` if served by Flask)
 - [ ] Dependencies installed (`pip install -r requirements.txt`)
-- [ ] CSV data files copied to server
-- [ ] Mapping JSON file present
-- [ ] Port 5000 accessible
+- [ ] Required data & mapping files present on target host (never commit real data to git)
+- [ ] Port `5001` (or configured `API_PORT`) accessible
 - [ ] Logs directory writable
-- [ ] Tested API endpoints (`curl localhost:5000/api/latest-date`)
+- [ ] Tested API endpoints (`curl http://localhost:5001/api/health`)
 - [ ] Browser can access UI
 
 ## Quick Reference
@@ -484,7 +476,10 @@ Before deploying to production:
 ### Essential Commands
 
 ```bash
-# Start
+# Start full-stack dev
+bash scripts/dev_full.sh
+
+# Start backend only
 ./start_server.sh
 
 # Stop
@@ -497,7 +492,7 @@ tail -f backend/backend.log
 cd frontend && npm run build
 
 # Check status
-lsof -i :5000
+lsof -i :5001
 ps aux | grep api_server
 ```
 
@@ -505,17 +500,18 @@ ps aux | grep api_server
 
 ```
 项目/
-├── start_server.sh          # Main startup script
+├── start_server.sh          # Backend startup script
+├── scripts/dev_full.sh      # Full-stack local dev startup script
 ├── requirements.txt         # Python dependencies
 ├── backend/
-│   ├── api_server.py       # Flask app (runs on :5000)
+│   ├── api_server.py       # Flask app (default port :5001)
 │   ├── data_processor.py   # Pandas logic
 │   └── backend.log         # Runtime logs
 ├── frontend/
 │   ├── package.json        # Node dependencies
 │   └── dist/               # Built artifacts (after npm run build)
 ├── data/                   # Excel source files
-└── *.csv                   # Processed CSV data
+└── *.csv                   # Processed CSV data (never commit real data)
 ```
 
 ## Summary

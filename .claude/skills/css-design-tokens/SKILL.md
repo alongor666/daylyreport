@@ -260,7 +260,7 @@ const chartOption = {
 ## 🔗 相关资源
 
 ### 关键文件位置
-- [frontend/src/assets/styles/variables.css](../../frontend/src/assets/styles/variables.css) - CSS变量定义
+- [frontend/src/assets/styles/variables.css](../../../frontend/src/assets/styles/variables.css) - CSS变量定义
 
 ### 相关 Skills
 - [component-styling](../component-styling/SKILL.md) - 组件样式模板
