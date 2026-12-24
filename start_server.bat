@@ -24,11 +24,16 @@ if errorlevel 1 (
 echo ✓ 依赖包已安装
 echo.
 
+set API_PORT_DISPLAY=%API_PORT%
+if "%API_PORT_DISPLAY%"=="" set API_PORT_DISPLAY=%PORT%
+if "%API_PORT_DISPLAY%"=="" set API_PORT_DISPLAY=5001
+
 echo [3/3] 启动API服务器...
 echo.
 echo ========================================
-echo  服务器地址: http://localhost:5000
-echo  网页访问: http://localhost:5000/static/index.html
+echo  服务器地址: http://localhost:%API_PORT_DISPLAY%
+echo  健康检查: http://localhost:%API_PORT_DISPLAY%/api/health
+echo  静态首页: http://localhost:%API_PORT_DISPLAY%/
 echo ========================================
 echo.
 echo 按 Ctrl+C 停止服务器

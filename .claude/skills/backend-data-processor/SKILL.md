@@ -24,8 +24,8 @@ allowed-tools: Read, Edit, Grep, Glob
 - ✅ **错误处理与日志**: 异常捕获机制、日志标准、用户友好提示
 
 **关键文件位置**:
-- [backend/data_processor.py](../../backend/data_processor.py) - 数据处理核心
-- [backend/api_server.py](../../backend/api_server.py) - Flask API 服务
+- [backend/data_processor.py](../../../backend/data_processor.py) - 数据处理核心
+- [backend/api_server.py](../../../backend/api_server.py) - Flask API 服务
 
 ---
 
@@ -101,13 +101,11 @@ allowed-tools: Read, Edit, Grep, Glob
 
 ### 1.3 增量更新策略
 
-**去重逻辑** ([data_processor.py:172-177](../../backend/data_processor.py#L172-L177)):
+**去重逻辑** ([data_processor.py](../../../backend/data_processor.py) 中使用向量化 `duplicated` 掩码反选，规避混合类型列问题):
 ```python
-# 根据保单号和投保确认时间去重,保留最新记录
-merged_df = merged_df.drop_duplicates(
-    subset=['保单号', '投保确认时间'],
-    keep='last'
-)
+# 根据保单号和投保确认时间去重，保留最新记录
+dup_mask = merged_df.duplicated(subset=['保单号', '投保确认时间'], keep='last')
+merged_df = merged_df[~dup_mask]
 ```
 
 **为什么选择这两个字段**:
@@ -124,7 +122,7 @@ merged_df = merged_df.drop_duplicates(
 
 ### 2.1 `process_new_excel(excel_path)` - Excel 文件处理
 
-**位置**: [data_processor.py:107-127](../../backend/data_processor.py#L107-L127)
+**位置**: [data_processor.py:107-127](../../../backend/data_processor.py#L107-L127)
 
 **功能**: 读取 Excel 文件并返回清洗后的 DataFrame
 
@@ -158,7 +156,7 @@ def process_new_excel(self, excel_path):
 
 ### 2.2 `_clean_data(df)` - 数据清洗
 
-**位置**: [data_processor.py:129-153](../../backend/data_processor.py#L129-L153)
+**位置**: [data_processor.py:129-153](../../../backend/data_processor.py#L129-L153)
 
 **功能**: 标准化数据格式,确保符合 CSV 规范
 
@@ -218,7 +216,7 @@ df['投保确认时间'] = pd.to_datetime(df['投保确认时间'], errors='coer
 
 ### 2.3 `merge_with_existing(new_df)` - 数据合并
 
-**位置**: [data_processor.py:155-184](../../backend/data_processor.py#L155-L184)
+**位置**: [data_processor.py:155-184](../../../backend/data_processor.py#L155-L184)
 
 **功能**: 将新数据与现有 CSV 合并,去重并统计
 
@@ -270,7 +268,7 @@ merged_df = pd.concat([existing_df, new_df], ignore_index=True)
 
 ### 2.4 `scan_and_process_new_files()` - 批量处理
 
-**位置**: [data_processor.py:191-237](../../backend/data_processor.py#L191-L237)
+**位置**: [data_processor.py:191-237](../../../backend/data_processor.py#L191-L237)
 
 **功能**: 扫描 data 目录,批量处理所有新 Excel 文件
 
@@ -326,7 +324,7 @@ if all_new_data:
 
 **触发方式**:
 1. **手动触发**: `python backend/data_processor.py`
-2. **API 触发**: `POST /api/refresh` (见 [api_server.py:21-37](../../backend/api_server.py#L21-L37))
+2. **API 触发**: `POST /api/refresh` (见 [api_server.py:21-37](../../../backend/api_server.py#L21-L37))
 3. **定时任务**: 可配置 cron 定时执行
 
 ---
@@ -347,7 +345,7 @@ df[col] = pd.to_numeric(df[col], errors='coerce')
 
 **查询时的处理**:
 - **保费统计**: 直接 `sum()`,负数会自动抵消正数
-- **保单件数**: 需要过滤 `>= 50` 的记录(见 [data_processor.py:507-509](../../backend/data_processor.py#L507-L509))
+- **保单件数**: 需要过滤 `>= 50` 的记录(见 [data_processor.py:507-509](../../../backend/data_processor.py#L507-L509))
 
 ```python
 # 保单件数: 过滤小额/负保费
@@ -596,7 +594,7 @@ except Exception as e:
 
 ---
 
-#### API 异常处理 ([api_server.py:26-37](../../backend/api_server.py#L26-L37))
+#### API 异常处理 ([api_server.py:26-37](../../../backend/api_server.py#L26-L37))
 
 ```python
 @app.route('/api/refresh', methods=['POST'])
@@ -901,20 +899,20 @@ print(f"👥 业务员映射覆盖率: {coverage:.1f}%")
 ## 🔗 七、相关资源
 
 ### 关键代码位置
-- [backend/data_processor.py](../../backend/data_processor.py) - 数据处理核心逻辑
-  - [L107-236](../../backend/data_processor.py#L107-L236): 文件处理、清洗、合并
-  - [L129-153](../../backend/data_processor.py#L129-L153): 数据清洗规则
-  - [L155-184](../../backend/data_processor.py#L155-L184): 数据合并与去重
-- [backend/api_server.py](../../backend/api_server.py) - Flask API 服务
-  - [L21-37](../../backend/api_server.py#L21-L37): 数据刷新接口
+- [backend/data_processor.py](../../../backend/data_processor.py) - 数据处理核心逻辑
+  - [L107-236](../../../backend/data_processor.py#L107-L236): 文件处理、清洗、合并
+  - [L129-153](../../../backend/data_processor.py#L129-L153): 数据清洗规则
+  - [L155-184](../../../backend/data_processor.py#L155-L184): 数据合并与去重
+- [backend/api_server.py](../../../backend/api_server.py) - Flask API 服务
+  - [L21-37](../../../backend/api_server.py#L21-L37): 数据刷新接口
 
 ### 相关 Skills
 - [analyzing-auto-insurance-data](../analyzing-auto-insurance-data/SKILL.md) - 数据分析核心方法
-- [api-endpoint-design](../SKILLS_ROADMAP.md#4-api-endpoint-design) (待开发) - API 规范文档
+- [api-endpoint-design](../api-endpoint-design/SKILL.md) - API 规范文档
 
 ### 文档资源
-- [ARCHITECTURE.md](../../docs/ARCHITECTURE.md) - 系统架构文档
-- [PRODUCT_SPEC.md](../../docs/PRODUCT_SPEC.md) - 产品需求文档
+- [ARCHITECTURE.md](../../../docs/ARCHITECTURE.md) - 系统架构文档
+- [PRODUCT_SPEC.md](../../../docs/PRODUCT_SPEC.md) - 产品需求文档
 
 ---
 

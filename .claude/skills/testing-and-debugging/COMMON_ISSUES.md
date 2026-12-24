@@ -50,8 +50,8 @@ const kpiData = dataStore.kpiData  // Not reactive
 **Fix**: Add cache-busting parameter
 ```javascript
 // services/api.js
-export const getKpiData = () => {
-  return axios.get(`/api/kpi?t=${Date.now()}`)
+export const getKpiData = (payload = {}) => {
+  return axios.post(`/api/kpi-windows?t=${Date.now()}`, payload)
 }
 ```
 
@@ -89,13 +89,13 @@ const handleInstitutionChange = (value) => {
 
 **Diagnosis**: Check Network tab → Request URL should include filter params
 
-**Expected**: `/api/kpi?institution=重庆分公司&team=团队A`
+**Expected**: `POST /api/kpi-windows` with JSON body `{"filters": {"三级机构": "...", "团队": "..."}}`
 
-**Fix**: Verify API service passes params correctly
+**Fix**: Verify API service passes filter payload correctly
 ```javascript
 // services/api.js
 export const getKpiData = (filters) => {
-  return axios.get('/api/kpi', { params: filters })
+  return axios.post('/api/kpi-windows', { filters })
 }
 ```
 
@@ -173,7 +173,7 @@ const chartData = computed(() => {
 
 **Diagnosis**:
 ```bash
-lsof -i :5000  # Should show python process
+lsof -i :5001  # Should show python process (or configured API_PORT)
 ```
 
 **Fix**:
@@ -382,8 +382,9 @@ onBeforeUnmount(() => {
 # Is backend running?
 ps aux | grep api_server
 
-# Is port accessible?
-curl http://localhost:5000/api/latest-date
+# Is port accessible? (default API_PORT=5001)
+curl http://localhost:5001/api/health
+curl http://localhost:5001/api/latest-date
 
 # Check firewall
 sudo iptables -L  # Linux

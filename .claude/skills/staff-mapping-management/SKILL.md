@@ -395,7 +395,7 @@ for conflict in conflicts:
 
 **Current mapping**: `业务员机构团队归属.json` (229 records as of 2025-11-04)
 
-**Data processor**: [backend/data_processor.py](../../backend/data_processor.py)
+**Data processor**: [backend/data_processor.py](../../../backend/data_processor.py)
 - Uses `_build_name_to_info()` method (lines 23-58)
 - See `get_policy_mapping()` (lines 59-101)
 

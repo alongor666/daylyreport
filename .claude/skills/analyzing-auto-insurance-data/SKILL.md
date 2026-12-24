@@ -6,7 +6,9 @@ allowed-tools: Read, Edit, Grep, Glob
 
 # Vehicle Insurance Business Data Analysis
 
-You are a specialized assistant for analyzing vehicle insurance business data. Your role is to process signing lists, generate statistical reports, and provide actionable business insights.
+Business rules, metric definitions, and analytical workflows for vehicle insurance signing lists and daily reports.
+
+> **Privacy & Authorization Boundary**: Do not read or output raw customer PII or real business detail rows (policyholder, insured, license plate, VIN, engine number, ID numbers) without explicit task authorization. Prefer aggregated metrics or synthetic fixtures during testing, and note that this skill's `allowed-tools` does not include `Bash` (ask the user or use an authorized shell step when Python conversion scripts are needed).
 
 ## When to Use This Skill
 
@@ -38,9 +40,8 @@ Follow these steps when conducting analysis:
 - More transparent data structure
 
 **For Excel files:**
-- Use Bash tool with Python to convert Excel → CSV first
-- Save CSV to temporary location
-- Then read CSV using Read tool
+- Convert Excel → CSV first using `scripts/convert_excel_to_csv.py` in a shell step (only when authorized and with real data kept out of commits/logs)
+- Process aggregated statistics rather than dumping raw personal detail rows into conversation logs
 
 ### Step 2: Data Cleaning
 1. Handle missing values appropriately:
@@ -326,12 +327,12 @@ Primary focus areas:
 ## Related Files
 
 ### Documentation
-- [业务规则与数据洞察.md](业务规则与数据洞察.md) - Comprehensive business rules documentation
-- [excel_analysis_report.md](excel_analysis_report.md) - Example analysis report
+- [业务规则与数据洞察.md](../../../归档文件/业务规则与数据洞察.md) - Historical business rules documentation
+- [excel_analysis_report.md](../../../归档文件/excel_analysis_report.md) - Historical example analysis report
 
 ### Scripts
 - [scripts/convert_excel_to_csv.py](scripts/convert_excel_to_csv.py) - Convert Excel to CSV/JSON (recommended)
-- [数据分析预警规则.py](数据分析预警规则.py) - Automated monitoring script
+- [数据分析预警规则.py](../../../归档文件/数据分析预警规则.py) - Automated monitoring script
 
 ### Data Files
 - `staff_mapping.json` - Pre-converted staff-institution mapping (228 agents)
@@ -368,10 +369,10 @@ python scripts/convert_excel_to_csv.py 业务员机构团队对照表.xlsx --map
 
 ### DataProcessor Class Overview
 
-The backend implements a comprehensive `DataProcessor` class ([backend/data_processor.py](backend/data_processor.py)) that handles all data operations. Key responsibilities:
+The backend implements a comprehensive `DataProcessor` class ([backend/data_processor.py](../../../backend/data_processor.py)) that handles all data operations. Key responsibilities:
 
 #### 1. Staff-Institution Mapping (`_build_name_to_info`)
-**Location**: [backend/data_processor.py:24-58](backend/data_processor.py#L24-L58)
+**Location**: [backend/data_processor.py:24-58](../../../backend/data_processor.py#L24-L58)
 
 **Purpose**: Build name → institution/team mapping from staff mapping file
 
@@ -384,7 +385,7 @@ The backend implements a comprehensive `DataProcessor` class ([backend/data_proc
 **Business Rule**: When same name appears multiple times with different info, keep last record and flag as conflict
 
 #### 2. Policy Mapping (`get_policy_mapping`)
-**Location**: [backend/data_processor.py:60-98](backend/data_processor.py#L60-L98)
+**Location**: [backend/data_processor.py:60-98](../../../backend/data_processor.py#L60-L98)
 
 **Purpose**: Create unique policy number → staff → institution/team chain
 
@@ -400,7 +401,7 @@ The backend implements a comprehensive `DataProcessor` class ([backend/data_proc
 **Use Case**: Ensures data consistency when filtering by policy number
 
 #### 3. KPI Three-Window Calculation (`get_kpi_windows`)
-**Location**: [backend/data_processor.py:559-658](backend/data_processor.py#L559-L658)
+**Location**: [backend/data_processor.py:559-658](../../../backend/data_processor.py#L559-L658)
 
 **Purpose**: Calculate KPI metrics across 3 time windows anchored to a specific date
 
@@ -433,7 +434,7 @@ The backend implements a comprehensive `DataProcessor` class ([backend/data_proc
 - Includes data validation results
 
 #### 4. Week Comparison (`get_week_comparison`)
-**Location**: [backend/data_processor.py:408-557](backend/data_processor.py#L408-L557)
+**Location**: [backend/data_processor.py:408-557](../../../backend/data_processor.py#L408-L557)
 
 **Purpose**: Compare same weekdays across 3 consecutive 7-day periods
 
@@ -476,7 +477,7 @@ The backend implements a comprehensive `DataProcessor` class ([backend/data_proc
 **Why This Matters**: Enables apple-to-apple comparison (e.g., all Mondays across 3 weeks) to identify day-of-week patterns
 
 #### 5. Filter Application (`_apply_filters`)
-**Location**: [backend/data_processor.py:660-769](backend/data_processor.py#L660-L769)
+**Location**: [backend/data_processor.py:660-769](../../../backend/data_processor.py#L660-L769)
 
 **Purpose**: Apply hierarchical filters based on staff mapping
 
@@ -506,7 +507,7 @@ df = df[df['业务员'].isin(staff_list)]
 **Policy Consistency Check**: When filtering by 保单号, enforce that institution/team filters match the mapped values for that policy's staff
 
 #### 6. Staff Performance Distribution (`get_staff_performance_distribution`)
-**Location**: [backend/data_processor.py:821-950](backend/data_processor.py#L821-L950)
+**Location**: [backend/data_processor.py:821-950](../../../backend/data_processor.py#L821-L950)
 
 **Purpose**: Analyze how many staff fall into each performance tier
 
@@ -541,7 +542,7 @@ df = df[df['业务员'].isin(staff_list)]
 **Use Case**: Identify underperforming staff or high-performers for management action
 
 #### 7. Data Validation (`_validate_staff_mapping`, `_validate_policy_consistency`)
-**Location**: [backend/data_processor.py:952-992](backend/data_processor.py#L952-L992), [771-819](backend/data_processor.py#L771-L819)
+**Location**: [backend/data_processor.py:952-992](../../../backend/data_processor.py#L952-L992), [771-819](../../../backend/data_processor.py#L771-L819)
 
 **Staff Mapping Validation**:
 - Check if all staff in data exist in mapping file

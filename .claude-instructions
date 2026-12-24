@@ -1,30 +1,20 @@
-# 🤖 Claude实例启动指令
+# Claude 实例快速入口
 
-⚠️ **在开始任何开发工作前，请务必：**
+本仓库的常驻规范统一维护在根目录 [AGENTS.md](AGENTS.md)（[CLAUDE.md](CLAUDE.md) 指向同一真相源）。
 
-1. **阅读 [CLAUDE.md](CLAUDE.md)** - 这是你的工作指南，包含完整的开发规范
-2. **阅读 [docs/README_FOR_DEVELOPERS.md](docs/README_FOR_DEVELOPERS.md)** - 开发者快速上手指南
-3. **遵循文档中定义的技术栈和架构模式** - 不可随意改变
+## 按需查阅路径
 
-## 关键原则
+- **仓级规范、命令与安全边界**：[AGENTS.md](AGENTS.md)
+- **文档总导航**：[docs/DOCS_INDEX.md](docs/DOCS_INDEX.md)
+- **开发与部署指南**：[docs/DEVELOPER_GUIDE.md](docs/DEVELOPER_GUIDE.md)
+- **架构与产品规格**：[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)、[docs/PRODUCT_SPEC.md](docs/PRODUCT_SPEC.md)
+- **设计系统与字段口径**：[docs/DESIGN_GUIDE.md](docs/DESIGN_GUIDE.md)、[docs/FIELD_MAPPING.md](docs/FIELD_MAPPING.md)
+- **按需技能**：`.claude/skills/<skill-name>/SKILL.md`
 
-- ✅ 使用 **Vue 3 + Vite + Pinia** 进行前端开发
-- ✅ 遵循 **CSS Variables + BEM** 命名规范
-- ✅ 使用 **Toast通知** 替代 `alert()`
-- ✅ 使用 **Pinia stores** 管理状态，禁止全局变量
-- ✅ 所有API调用通过 **services/api.js** 封装
+## 核心技术事实
 
-## 文档已完成
+- 前端位于 `frontend/`：Vue 3（Composition API）+ Vite（默认端口 `3000`）+ Pinia + ECharts，主 API 客户端为 `frontend/src/services/api.js`
+- 后端位于 `backend/`：Flask 3.0 + Pandas（默认端口 `5001`，`GET /api/health`）
+- 样式遵循 CSS Variables + BEM，通知使用 Toast 组件替代 `alert()`
 
-本项目已完成v2.0全面升级的所有核心文档（约5000行），包括：
-- PRD.md - 产品需求文档
-- ARCHITECTURE.md - 架构设计文档
-- DESIGN_SYSTEM.md - 设计系统文档
-- MIGRATION_GUIDE.md - v1.0→v2.0迁移指南
-- CHANGELOG.md - 版本更新日志
-
-**请在开始编码前参考相关文档！**
-
----
-
-📚 如有疑问，请查看 [docs/README_FOR_DEVELOPERS.md](docs/README_FOR_DEVELOPERS.md)
+若上述入口缺失或与仓库源码冲突，直接以源码和实际命令输出为准并报告差异。

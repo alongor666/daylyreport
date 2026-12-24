@@ -379,11 +379,11 @@ print(df['投保确认时间'].dtype)  # Should be datetime64[ns]
 
 ## Related Files
 
-**Data processor**: [backend/data_processor.py](../../backend/data_processor.py)
+**Data processor**: [backend/data_processor.py](../../../backend/data_processor.py)
 - See `_clean_data()` method (lines 132-156)
 - See `merge_with_existing()` method (lines 158-192)
 
-**Field definitions**: [docs/FIELD_MAPPING.md](../../docs/FIELD_MAPPING.md)
+**Field definitions**: [docs/FIELD_MAPPING.md](../../../docs/FIELD_MAPPING.md)
 
 **Related Skills**:
 - `field-validation` - Run this BEFORE cleaning
